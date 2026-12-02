@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K. Jayadeepu — Animator, Game Designer, Filmmaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--panel:#161616;--fg:#f5f2e8;--mute:#a9a69b;--yel:#ffd60a;--on:#0a0a0a;--line:#3a3a36;color-scheme:dark;
+--d:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--m:'Courier Prime','Courier New',monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f3e9;--panel:#fff;--fg:#0a0a0a;--mute:#5d5b52;--yel:#f5c400;--line:#c8c4b4;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f3e9;--panel:#fff;--fg:#0a0a0a;--mute:#5d5b52;--yel:#f5c400;--line:#c8c4b4;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--m)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+header b{font:900 26px var(--d);letter-spacing:.02em}
+.tc{font:700 15px var(--m);color:var(--yel);letter-spacing:.06em}
+nav{display:flex;gap:18px;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--yel)}
+.t{font:inherit;font-size:14px;color:var(--fg);background:none;border:1.5px solid var(--fg);padding:3px 12px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:0 5vw}
+section{padding:92px 0 0}
+h2{font:900 clamp(44px,8vw,96px)/.9 var(--d);text-transform:uppercase;margin:0 0 12px;letter-spacing:.01em}
+h2 em{font-style:normal;color:var(--yel)}
+.lede{color:var(--mute);max-width:38em;margin:0 0 34px}
+.y{background:var(--yel);color:var(--on)}
+
+/* hero + clapperboard */
+.hero{padding:6vh 0 0}
+h1{font:900 clamp(60px,13vw,170px)/.86 var(--d);text-transform:uppercase;margin:0 0 20px;letter-spacing:-.005em}
+h1 span{color:var(--yel);display:block}
+.role{font-size:clamp(17px,2vw,21px);max-width:34em;margin:0 0 36px}
+.slate{max-width:780px;cursor:pointer;user-select:none;margin-bottom:6px}
+.sticks{position:relative;height:74px}
+.stick{position:absolute;left:0;right:0;height:34px;border:3px solid var(--fg);background:repeating-linear-gradient(115deg,var(--fg) 0 38px,var(--bg) 38px 76px)}
+.s-low{bottom:0}
+.s-top{bottom:34px;transform-origin:0 100%;transform:rotate(-17deg);animation:clap 1.4s .4s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes clap{0%,45%{transform:rotate(-17deg)}58%,100%{transform:rotate(0)}}
+.board{border:3px solid var(--fg);border-top:0;background:var(--panel);display:grid;grid-template-columns:repeat(3,1fr)}
+.board div{padding:10px 14px 12px;border:1.5px solid var(--fg);margin:-1.5px 0 0 -1.5px;min-height:70px}
+.board small{display:block;font-size:12px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
+.board b{font:700 clamp(16px,2.4vw,23px)/1.2 var(--m)}
+.board .w2{grid-column:span 2}.board .w3{grid-column:span 3}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+
+/* film strip */
+.strip{display:flex;overflow-x:auto;background:#050505;border-block:2px solid var(--line);scroll-snap-type:x proximity;padding-bottom:4px}
+.frame{flex:0 0 min(340px,82vw);scroll-snap-align:start;padding:34px 12px;
+background:linear-gradient(90deg,transparent 7px,var(--bg) 7px 21px,transparent 21px) 0 9px/28px 12px repeat-x,linear-gradient(90deg,transparent 7px,var(--bg) 7px 21px,transparent 21px) 0 calc(100% - 9px)/28px 12px repeat-x}
+.cell{background:var(--panel);border:2px solid #f5f2e8;color:var(--fg);height:100%;display:flex;flex-direction:column}
+.cell .art{height:150px;border-bottom:2px solid #f5f2e8;position:relative}
+.cell .tx{padding:14px 16px 18px;flex:1}
+.cell h3{font:900 28px/1 var(--d);text-transform:uppercase;margin:0 0 8px}
+.cell dl{margin:10px 0 0;font-size:14px;display:grid;grid-template-columns:62px 1fr;gap:3px 8px}
+.cell dt{color:var(--mute)}.cell dd{margin:0}
+.badge{position:absolute;right:8px;bottom:8px;background:var(--yel);color:var(--on);font:700 12px var(--m);padding:2px 8px}
+.a1{background:radial-gradient(circle at 28% 62%,var(--yel) 0 30px,transparent 31px),radial-gradient(circle at 40% 55%,#fff6 0 30px,transparent 31px),#111}
+.a2{background:repeating-linear-gradient(90deg,#111 0 24px,var(--yel) 24px 26px),#111}
+.a3{background:linear-gradient(135deg,transparent 47%,var(--yel) 47% 49%,transparent 49%),repeating-linear-gradient(0deg,#222 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 18px),#0e0e0e}
+.a4{background:radial-gradient(circle,#0e0e0e 0 18px,var(--yel) 19px 24px,#0e0e0e 25px 40px,#555 41px 43px,transparent 44px),#1b1b1b}
+.a5{background:linear-gradient(var(--yel) 0 0) 20px 24px/60% 10px no-repeat,linear-gradient(#fff 0 0) 20px 50px/40% 10px no-repeat,linear-gradient(#fff6 0 0) 20px 76px/50% 10px no-repeat,#111}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 26px}
+.reel{display:flex;gap:16px;align-items:center}
+.disc{flex:0 0 78px;height:78px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 8px,var(--yel) 9px 11px,transparent 12px),radial-gradient(circle at 50% 22%,var(--bg) 0 9px,transparent 10px),radial-gradient(circle at 50% 78%,var(--bg) 0 9px,transparent 10px),radial-gradient(circle at 22% 50%,var(--bg) 0 9px,transparent 10px),radial-gradient(circle at 78% 50%,var(--bg) 0 9px,transparent 10px),var(--yel);border:3px solid var(--fg);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.reel:hover .disc{transform:rotate(360deg)}
+.reel b{display:block;font:900 24px/1.05 var(--d);text-transform:uppercase}
+.reel span{font-size:14px;color:var(--mute);display:block;line-height:1.35}
+.group{font:700 16px var(--m);margin:34px 0 14px;color:var(--yel)}
+
+/* viewfinder */
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px}
+.add{flex:0 0 min(300px,78vw);scroll-snap-align:start;min-height:220px;border:2px dashed var(--line);padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--mute);font-size:15px}
+.add b{display:block;font:900 28px/1 var(--d);text-transform:uppercase;color:var(--fg);margin-bottom:6px}
+.ph{flex:0 0 min(300px,78vw);scroll-snap-align:start;aspect-ratio:3/2;border:8px solid #f5f2e8;border-bottom-width:34px;background:linear-gradient(160deg,#1d1d1d,#0a0a0a);color:#f5f2e8;font-size:14px;display:flex;align-items:flex-end;padding:10px}
+.shot::before,.shot::after{content:"";position:absolute;inset:12px;pointer-events:none;background:linear-gradient(var(--yel),var(--yel)) 0 0/22px 3px,linear-gradient(var(--yel),var(--yel)) 0 0/3px 22px,linear-gradient(var(--yel),var(--yel)) 100% 0/22px 3px,linear-gradient(var(--yel),var(--yel)) 100% 0/3px 22px,linear-gradient(var(--yel),var(--yel)) 0 100%/22px 3px,linear-gradient(var(--yel),var(--yel)) 0 100%/3px 22px,linear-gradient(var(--yel),var(--yel)) 100% 100%/22px 3px,linear-gradient(var(--yel),var(--yel)) 100% 100%/3px 22px;background-repeat:no-repeat}
+
+/* notes */
+.pad{background:var(--yel);color:#0a0a0a;padding:30px 28px 26px;transform:rotate(-1.2deg);background-image:repeating-linear-gradient(transparent 0 31px,#0a0a0a26 31px 32px);line-height:32px;box-shadow:8px 8px 0 #000a}
+.pad h3{font:900 34px/1 var(--d);text-transform:uppercase;margin:0 0 6px;line-height:38px}
+.pad ul{margin:0;padding-left:20px}
+.pad li{padding-left:4px}
+
+/* credits */
+.cr{border-top:1px solid var(--line)}
+.cr div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr b{font:900 24px/1.1 var(--d);text-transform:uppercase}
+.cr span{color:var(--mute)}
+
+/* call sheet */
+.call{background:var(--yel);color:var(--on);padding:clamp(26px,6vw,64px);margin-bottom:56px}
+.call h2{color:var(--on)}.call h2 em{color:var(--on);-webkit-text-stroke:0;text-decoration:underline;text-decoration-thickness:6px}
+.call a.big{display:block;font:900 clamp(30px,6.4vw,72px)/1.05 var(--d);text-decoration:none;word-break:break-all;margin:8px 0}
+.call a.big:hover{text-decoration:underline}
+.call p{margin:0 0 14px}
+footer{padding:0 0 44px;color:var(--mute);font-size:14px}
+@media (max-width:760px){nav{display:none}.cols{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}.board .w2,.board .w3{grid-column:span 2}.cr div{grid-template-columns:1fr}.pad{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s-top{animation:none;transform:rotate(0)}.disc{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<b>K.J</b>
+<span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+<nav aria-label="Primary"><a href="#reel">Projects</a><a href="#projects">My projects</a><a href="#kit">Toolkit</a><a href="#lens">Photography</a><a href="#notes">Notes</a><a href="#call">Contact</a></nav>
+<button class="t" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+</header>
+
+<main>
+<div class="hero">
+<h1>K. Jayadeepu<span>Rolling.</span></h1>
+<p class="role">2D animator, graphic and game designer, and filmmaker. B.Sc Animation &amp; Gaming student at KL University. I work in Telugu, English and Hindi.</p>
+<div class="slate" id="slate" role="button" tabindex="0" aria-label="Clapperboard. Press to clap again.">
+<div class="sticks"><div class="stick s-low"></div><div class="stick s-top" id="arm"></div></div>
+<div class="board">
+<div class="w3"><small>Production</small><b>Portfolio — 2026 edition</b></div>
+<div class="w2"><small>Director</small><b>K. Jayadeepu</b></div>
+<div><small>Take</small><b>01</b></div>
+<div class="w2"><small>Roll</small><b>B.Sc Animation &amp; Gaming</b></div>
+<div><small>Where</small><b>KL University</b></div>
+<div class="w3"><small>Crafts</small><b>2D animation · Visual design · Photography · Art</b></div>
+</div>
+</div>
+<p class="hint">Press the slate to clap again.</p>
+</div>
+
+<section id="reel">
+<h2>The <em>reel</em></h2>
+<p class="lede">Each frame is one project: what it is, my role, and the tools I used. Scroll the film sideways. Swap each placeholder for your real title, a still, and a video link.</p>
+</section>
+</main>
+<div class="strip" tabindex="0" aria-label="Projects, scroll sideways">
+<div class="frame"><div class="cell"><div class="art a1"><span class="badge">Add title</span></div><div class="tx"><h3>2D animated short</h3><p>Story, character and motion from storyboard to final render.</p><dl><dt>Role</dt><dd>Animator, director</dd><dt>Tools</dt><dd>Animate, After Effects, Premiere Pro</dd><dt>Format</dt><dd>Short film</dd></dl></div></div></div>
+<div class="frame"><div class="cell"><div class="art a2"><span class="badge">Add title</span></div><div class="tx"><h3>Character and sprite sheets</h3><p>Idle, run and attack cycles built for a game engine.</p><dl><dt>Role</dt><dd>Artist, animator</dd><dt>Tools</dt><dd>Animate, Photoshop</dd><dt>Format</dt><dd>Game art</dd></dl></div></div></div>
+<div class="frame"><div class="cell"><div class="art a3"><span class="badge">Add title</span></div><div class="tx"><h3>3D scene and props</h3><p>Modelled, lit and rendered. Show the wireframe beside the final.</p><dl><dt>Role</dt><dd>3D artist</dd><dt>Tools</dt><dd>Blender, Maya</dd><dt>Format</dt><dd>Render</dd></dl></div></div></div>
+<div class="frame"><div class="cell"><div class="art a4"><span class="badge">Add title</span></div><div class="tx"><h3>Logo and brand identity</h3><p>Marks, posters and title cards with clear visual hierarchy.</p><dl><dt>Role</dt><dd>Graphic designer</dd><dt>Tools</dt><dd>Illustrator, Photoshop</dd><dt>Format</dt><dd>Branding</dd></dl></div></div></div>
+<div class="frame"><div class="cell"><div class="art a5"><span class="badge">Add title</span></div><div class="tx"><h3>Game UI and HUD</h3><p>Menus, health bars and icons designed for readability in play.</p><dl><dt>Role</dt><dd>UI designer</dd><dt>Tools</dt><dd>Illustrator, Photoshop</dd><dt>Format</dt><dd>Game design</dd></dl></div></div></div>
+<div class="frame"><div class="cell"><div class="art a2"><span class="badge">Add title</span></div><div class="tx"><h3>Edit and colour grade</h3><p>Cut, sound and grade, with before and after stills.</p><dl><dt>Role</dt><dd>Editor, colourist</dd><dt>Tools</dt><dd>Premiere Pro, DaVinci Resolve</dd><dt>Format</dt><dd>Video</dd></dl></div></div></div>
+</div>
+<main>
+<section id="projects">
+<h2>My <em>projects</em></h2>
+<p class="lede">Everything I’ve made, in one place. Each empty card is a section ready to fill with a project. Scroll sideways to see more.</p>
+<div class="hs" tabindex="0" aria-label="My projects, scroll sideways">
+<div class="add"><b>Short films</b>Empty. Add a project here.</div>
+<div class="add"><b>2D animation</b>Empty. Add a project here.</div>
+<div class="add"><b>Game design</b>Empty. Add a project here.</div>
+<div class="add"><b>Graphic design</b>Empty. Add a project here.</div>
+<div class="add"><b>3D work</b>Empty. Add a project here.</div>
+<div class="add"><b>Edits and grading</b>Empty. Add a project here.</div>
+<div class="add"><b>Screenplays</b>Empty. Add a project here.</div>
+<div class="add"><b>More</b>Empty. Add a project here.</div>
+</div>
+<p class="hint">Scroll sideways to see more.</p>
+</section>
+
+<section id="kit">
+<h2>The <em>toolkit</em></h2>
+<p class="lede">Eight reels, grouped by the job each tool does.</p>
+<div class="group">Motion</div>
+<div class="reels">
+<div class="reel"><div class="disc"></div><div><b>Adobe Animate</b><span>Frame-by-frame and rigged 2D</span></div></div>
+<div class="reel"><div class="disc"></div><div><b>After Effects</b><span>Compositing, motion graphics</span></div></div>
+</div>
+<div class="group">3D</div>
+<div class="reels">
+<div class="reel"><div class="disc"></div><div><b>Blender</b><span>Modelling, lighting, render</span></div></div>
+<div class="reel"><div class="disc"></div><div><b>Maya</b><span>Modelling and animation</span></div></div>
+</div>
+<div class="group">Design</div>
+<div class="reels">
+<div class="reel"><div class="disc"></div><div><b>Photoshop</b><span>Painting, retouching, textures</span></div></div>
+<div class="reel"><div class="disc"></div><div><b>Illustrator</b><span>Vector art, logos, UI</span></div></div>
+</div>
+<div class="group">Post</div>
+<div class="reels">
+<div class="reel"><div class="disc"></div><div><b>Premiere Pro</b><span>Editing and sound sync</span></div></div>
+<div class="reel"><div class="disc"></div><div><b>DaVinci Resolve</b><span>Colour grading</span></div></div>
+</div>
+</section>
+
+<section id="lens">
+<h2>Through the <em>lens</em></h2>
+<p class="lede">Photography trains framing, light and timing. Those are the same skills I use in a shot. Add your best photos here and scroll sideways to see more.</p>
+<div class="hs" tabindex="0" aria-label="Photos, scroll sideways">
+<div class="ph">Photo 1: add caption</div>
+<div class="ph">Photo 2: add caption</div>
+<div class="ph">Photo 3: add caption</div>
+<div class="ph">Photo 4: add caption</div>
+<div class="ph">Photo 5: add caption</div>
+<div class="ph">Photo 6: add caption</div>
+</div>
+<p class="hint">Scroll sideways to see more.</p>
+</section>
+
+<section id="notes">
+<h2>Director’s <em>notes</em></h2>
+<div class="cols" style="margin-top:34px">
+<div>
+<p style="font:900 clamp(34px,5vw,56px)/.98 var(--d);text-transform:uppercase;margin:0 0 18px">Direct with passion.<br>Create with purpose.</p>
+<p style="font:900 clamp(26px,3.6vw,40px)/1.02 var(--d);text-transform:uppercase;color:var(--yel);margin:0">Every frame tells a story. Make yours unforgettable.</p>
+<h3 style="font:900 28px var(--d);text-transform:uppercase;margin:26px 0 8px">Languages</h3>
+<p>Telugu, English, Hindi.</p>
+</div>
+<div class="pad"><h3>Notes on the craft</h3>
+<ul><li><b>Filmmaking:</b> “Filmmaking is a chance to live many lifetimes.”<span style="display:block;font-size:14px">— Robert Altman</span></li><li><b>The frame:</b> “Cinema is a matter of what’s in the frame and what’s out.”<span style="display:block;font-size:14px">— Martin Scorsese</span></li><li><b>Designing:</b> “The way to get started is to quit talking and begin doing.”<span style="display:block;font-size:14px">— Walt Disney</span></li><li><b>Game design:</b> “A delayed game is eventually good, but a rushed game is forever bad.”<span style="display:block;font-size:14px">— Shigeru Miyamoto</span></li><li><b>Photography:</b> “You don’t take a photograph, you make it.”<span style="display:block;font-size:14px">— Ansel Adams</span></li><li><b>Sound:</b> “Sound is 50 percent of the movie-going experience.”<span style="display:block;font-size:14px">— George Lucas</span></li></ul></div>
+</div>
+</section>
+
+<section id="credits">
+<h2>End <em>credits</em></h2>
+<p class="lede">Education and training.</p>
+<div class="cr">
+<div><b>B.Sc Animation &amp; Gaming</b><span>KL University. Current. 2D animation, visual design, game and film production.</span></div>
+<div><b>Higher secondary, 12th</b><span>SSC</span></div>
+<div><b>Secondary, 10th</b><span>SSC</span></div>
+</div>
+</section>
+
+<section id="call">
+<div class="call">
+<h2>Call <em>sheet</em></h2>
+<p>Open to internships, freelance work and film collaborations. Reach me first by email.</p>
+<a class="big" href="mailto:mrjay7485@gmail.com">mrjay7485@gmail.com</a>
+<a class="big" href="tel:+917815852098">+91 78150 52098</a>
+</div>
+<footer>© 2026 K. Jayadeepu. That’s a wrap.</footer>
+</section>
+</main>
+
+<script>
+(function(){
+var root=document.documentElement;
+document.getElementById('theme').addEventListener('click',function(){
+var d=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':!matchMedia('(prefers-color-scheme:light)').matches;
+root.setAttribute('data-theme',d?'light':'dark');
+});
+var tc=document.getElementById('tc');
+function p2(n){return (n<10?'0':'')+n}
+function tick(){
+var h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0,f=Math.round(p*120*24);
+tc.textContent='00:'+p2(Math.floor(f/1440))+':'+p2(Math.floor(f/24)%60)+':'+p2(f%24);
+}
+addEventListener('scroll',tick,{passive:true});tick();
+var arm=document.getElementById('arm'),sl=document.getElementById('slate');
+function clap(){arm.style.animation='none';void arm.offsetWidth;arm.style.animation='';}
+sl.addEventListener('click',clap);
+sl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();clap();}});
+})();
+</script>
+</body>
+</html>
